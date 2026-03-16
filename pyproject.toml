@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "task-queue"
+version = "1.0.0"
+description = "PostgreSQL-backed async task queue with REST API, priorities, and retry logic"
+requires-python = ">=3.11"
+dependencies = [
+    "psycopg2-binary>=2.9",
+]
+
+[project.scripts]
+task-queue = "task_queue.cli.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["task_queue*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
